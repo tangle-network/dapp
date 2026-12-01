@@ -10,6 +10,12 @@ on:
 
   workflow_dispatch:
 
+# The default token only checks out code and lets turnstyle list runs;
+# releases are created with REPO_TOKEN.
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   pre-ci:
     runs-on: ubuntu-latest
