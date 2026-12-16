@@ -93,7 +93,7 @@ test('reports a script that failed to load', () => {
   const script = { tagName: 'SCRIPT', src: 'https://cloud.tangle.tools/assets/index-1.js?v=2' };
   fire('error', { target: script });
   assert.equal(requests[0].body.name, 'ScriptLoadError');
-  assert.equal(requests[0].body.message, 'Failed to load script /assets/index-1.js');
+  assert.equal(requests[0].body.message, 'Failed to load script https://cloud.tangle.tools/assets/index-1.js');
 });
 
 test('ignores an image or style load failure', () => {
