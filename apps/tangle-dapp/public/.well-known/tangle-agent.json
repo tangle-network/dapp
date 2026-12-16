@@ -1,7 +1,7 @@
 {
   "schema_version": "2026-10-10",
   "name": "Tangle dApp",
-  "description": "Tangle dApp is the web interface for the Tangle network: staking and restaking TNT, liquid staking, browsing and deploying blueprints, and managing services, plus account, claim, and bridge features. It is a client-side single-page app; every write (bond, nominate, restake, deploy a service) is signed by the user's own wallet, so an agent cannot transact on a user's behalf here. An agent's job on this property is to read public network data and route its user to the right page with context.",
+  "description": "Tangle dApp is the web interface for the Tangle network: staking and restaking TNT, liquid staking, browsing blueprints, and migration claims from the original Tangle network. It is a client-side single-page app; every write (deposit, delegate, restake, claim) is an EVM transaction signed by the user's own wallet, so an agent cannot transact on a user's behalf here. An agent's job on this property is to read public on-chain state and route its user to the right page with context.",
   "homepage": "https://app.tangle.tools/",
   "llms": "https://app.tangle.tools/llms.txt",
   "agent_setup": "https://tangle.tools/agent-setup.md",
@@ -10,29 +10,24 @@
   "custody": "All state-changing actions are signed by the user's own wallet in the browser. An agent must never ask for or handle a user's keys; direct the user to the relevant page instead.",
   "route_users": {
     "restake, deposit, delegate, undelegate, withdraw, vaults, operators, rewards": "https://app.tangle.tools/staking",
-    "nominate validators": "https://app.tangle.tools/nomination",
     "liquid staking: vaults, positions, deposit, redeem": "https://app.tangle.tools/liquid-staking",
-    "browse and deploy service blueprints": "https://app.tangle.tools/blueprints",
-    "running service instances": "https://app.tangle.tools/services",
-    "airdrop and migration claims": "https://app.tangle.tools/claim"
+    "browse service blueprints": "https://app.tangle.tools/blueprints",
+    "claim tokens for a balance on the original Tangle network": "https://app.tangle.tools/claim"
   },
   "network_data": {
-    "note": "Public chain endpoints the dapp itself is configured to read. No key is required. They belong to the Tangle network, not to this site; their availability tracks the network's own status.",
-    "tangle_mainnet": {
-      "ws_rpc": "wss://rpc.tangle.tools",
-      "http_rpc": "https://rpc.tangle.tools",
-      "evm_chain_id": 5845,
-      "evm_explorer": "https://explorer.tangle.tools/",
-      "token_symbol": "TNT"
-    },
-    "tangle_testnet": {
-      "ws_rpc": "wss://testnet-rpc.tangle.tools",
-      "http_rpc": "https://testnet-rpc.tangle.tools",
-      "evm_chain_id": 3799,
-      "evm_explorer": "https://testnet-explorer.tangle.tools",
-      "indexer_graphql": "https://standalone-subql.tangle.tools/graphql",
+    "note": "Public chain endpoints the app's wallet connection is configured to read. No key is required. They belong to the networks, not to this site; their availability tracks each network's own status. Both are test networks; the app has no mainnet staking contracts configured today.",
+    "tempo_moderato": {
+      "http_rpc": "https://rpc.moderato.tempo.xyz",
+      "evm_chain_id": 42431,
+      "evm_explorer": "https://explore.tempo.xyz",
       "token_symbol": "tTNT",
-      "faucet": "https://faucet.tangle.tools"
+      "note": "Hosts the live tnt-core deployment; native gas is a USD stablecoin."
+    },
+    "base_sepolia": {
+      "http_rpc": "https://sepolia.base.org",
+      "evm_chain_id": 84532,
+      "evm_explorer": "https://sepolia.basescan.org",
+      "token_symbol": "tTNT"
     }
   },
   "safe_discovery_calls": [

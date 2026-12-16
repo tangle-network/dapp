@@ -7,7 +7,13 @@
   "// targets": "to see all targets run: nx show project tangle-cloud --web",
   "targets": {
     "build": {
-      "dependsOn": ["typecheck"]
+      "dependsOn": ["typecheck", "check-agent-files"]
+    },
+    "check-agent-files": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/checkAgentFiles.mjs apps/tangle-cloud"
+      }
     }
   }
 }
