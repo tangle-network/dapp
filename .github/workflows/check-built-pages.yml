@@ -1,0 +1,56 @@
+name: 'Check built pages'
+
+# Builds the dApp and Cloud and loads each built page in headless Chromium.
+# Fails on an empty #root or an uncaught page error, so a bundle that throws
+# at load (cloud.tangle.tools was blank from 11 Nov to 16 Dec 2026) cannot
+# reach develop or master. tools/checkBuiltPage.mjs owns the check.
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-built-pages-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check-built-pages:
+    name: Load built pages
+    runs-on: [self-hosted, ci-public]
+    timeout-minutes: 45
+    env:
+      PLAYWRIGHT_VERSION: '1.62.1'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          cache: yarn
+
+      - name: Install deps
+        run: yarn install --immutable
+
+      - name: Build the dApp and Cloud
+        env:
+          NODE_OPTIONS: '--max_old_space_size=4096'
+        run: yarn nx run-many --target=build --projects=tangle-dapp,tangle-cloud
+
+      - name: Install headless Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium
+
+      - name: Load each built page
+        run: |
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" \
+            node tools/checkBuiltPage.mjs dist/apps/tangle-dapp dist/apps/tangle-cloud
