@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import svgr from 'vite-plugin-svgr';
+import { clientErrorLoader } from '../../tools/clientErrorLoader/plugin.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -38,6 +39,7 @@ export default defineConfig({
     nxViteTsPaths(),
     nxCopyAssetsPlugin(['*.md']),
     svgr({ svgrOptions: { exportType: 'default' }, include: '**/*.svg' }),
+    clientErrorLoader({ app: 'tangle-cloud' }),
   ],
   // Uncomment this if you are using workers.
   // worker: {

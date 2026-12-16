@@ -54,3 +54,11 @@ jobs:
         run: |
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" \
             node tools/checkBuiltPage.mjs dist/apps/tangle-dapp dist/apps/tangle-cloud
+
+      - name: Report an error thrown while the bundle loads
+        run: |
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" \
+            node tools/checkClientErrorLoader.mjs dist/apps/tangle-dapp dist/apps/tangle-cloud
+
+      - name: Unit-test the error loader
+        run: node --test tools/clientErrorLoader/loader.test.mjs
