@@ -17,7 +17,8 @@ This product has no setup skill of its own — there is nothing to install and n
 - [Blueprints catalog](https://cloud.tangle.tools/blueprints): browse blueprints and embedded apps; a blueprint detail page is /blueprints/:id and its deploy flow is /blueprints/:id/deploy
 - [Publish and manage blueprints](https://cloud.tangle.tools/blueprints/manage): publisher metadata, versions, embedded app surfaces
 - [Operators](https://cloud.tangle.tools/operators): operator registry; manage capacity at /operators/manage
-- [Rewards](https://cloud.tangle.tools/rewards) and [Earnings](https://cloud.tangle.tools/earnings)
+- [Rewards](https://cloud.tangle.tools/rewards): view and claim pending rewards
+- [Earnings](https://cloud.tangle.tools/earnings): blueprint developer earnings from payouts
 - [Payments](https://cloud.tangle.tools/payments/pool): payment pool and credits
 
 ## Public network data
