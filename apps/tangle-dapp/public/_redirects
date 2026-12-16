@@ -1,1 +1,8 @@
+# Machine-readable files this app does not have return 404, not the app page.
+# A real file in public/ with the same name is served first (Netlify serves
+# existing files before unforced rules). Paths ending in .md are handled by
+# netlify/edge-functions/markdown-not-found.ts, because _redirects cannot
+# match a suffix. tools/checkAgentFiles.mjs fails the build if these go.
+/llms-full.txt  /not-found.txt  404
+
 /*  /index.html  200

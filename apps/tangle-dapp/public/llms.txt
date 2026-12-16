@@ -1,6 +1,6 @@
 # Tangle dApp
 
-> Tangle dApp (https://app.tangle.tools) is the web interface for the Tangle network: staking and restaking TNT, liquid staking, browsing and deploying blueprints, and managing services, plus account, claim, and bridge features. It is a client-side single-page app; every write (bond, nominate, restake, deploy a service) is signed by the user's own wallet, so an agent does not transact here. An agent's job on this property is to read public network data and route its user to the right page with context.
+> Tangle dApp (https://app.tangle.tools) is the web interface for the Tangle network: staking and restaking TNT, liquid staking, browsing blueprints, and migration claims from the original Tangle network. It is a client-side single-page app; every write (deposit, delegate, restake, claim) is an EVM transaction signed by the user's own wallet, so an agent does not transact here. An agent's job on this property is to read public on-chain state and route its user to the right page with context.
 
 This product has no setup skill of its own — there is nothing to install and no API key. For Tangle ecosystem agent onboarding (one owner approval, one scoped key for the agent-ready products), fetch https://tangle.tools/agent-setup.md and follow it. It is a complete prompt and a SKILL.md.
 
@@ -14,25 +14,31 @@ This product has no setup skill of its own — there is nothing to install and n
 ## Route users
 
 - [Restaking](https://app.tangle.tools/staking): deposit, delegate, undelegate, withdraw, vaults, operators, rewards
-- [Nomination staking](https://app.tangle.tools/nomination): validators and nominations
 - [Liquid staking](https://app.tangle.tools/liquid-staking): vaults, positions, deposit, redeem
-- [Blueprints](https://app.tangle.tools/blueprints): browse service blueprints
-- [Services](https://app.tangle.tools/services): running service instances
-- [Claims](https://app.tangle.tools/claim): airdrop and migration claims
+- [Blueprints](https://app.tangle.tools/blueprints): browse service blueprints; a blueprint's page is /blueprints/:id
+- [Migration claim](https://app.tangle.tools/claim): claim tokens for a balance held on the original Tangle network, proven by signing with that network's Substrate wallet; /claim/migration redirects here
 
 ## Public network data
 
-No key is required. These are the public chain endpoints the dapp itself is configured to read — they belong to the Tangle network, not to this site, so their availability tracks the network's own status.
+No key is required. These are the public chain endpoints the app's wallet connection is configured to read — they belong to the networks, not to this site, so their availability tracks each network's own status. Both are test networks; the app has no mainnet staking contracts configured today.
 
-- Tangle mainnet RPC: wss://rpc.tangle.tools (WebSocket) and https://rpc.tangle.tools (HTTP JSON-RPC); EVM chain id 5845; token TNT
-- Tangle testnet RPC: wss://testnet-rpc.tangle.tools and https://testnet-rpc.tangle.tools; EVM chain id 3799; token tTNT
-- Testnet indexer (GraphQL): https://standalone-subql.tangle.tools/graphql
-- Explorers: https://explorer.tangle.tools (mainnet), https://testnet-explorer.tangle.tools (testnet)
-- Testnet faucet: https://faucet.tangle.tools
+- Tempo Moderato (hosts the live tnt-core deployment; native gas is a USD stablecoin; staking token tTNT): HTTP JSON-RPC https://rpc.moderato.tempo.xyz, EVM chain id 42431, explorer https://explore.tempo.xyz
+- Base Sepolia (staking token tTNT): HTTP JSON-RPC https://sepolia.base.org, EVM chain id 84532, explorer https://sepolia.basescan.org
 
-## Related agent surfaces
+A read needs no key. This call returns the Tempo Moderato chain id, `{"jsonrpc":"2.0","id":1,"result":"0xa5bf"}` (0xa5bf is 42431):
+
+```text
+curl -s https://rpc.moderato.tempo.xyz -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+```
+
+## Other Tangle products
+
+- [Tangle hub llms.txt](https://tangle.tools/llms.txt): every Tangle product, with setup links, pricing and status
+- [Tangle Cloud](https://cloud.tangle.tools/llms.txt): deploy blueprint service instances and run operators
+
+## Optional
 
 - [Tangle Router](https://router.tangle.tools/.well-known/tangle-agent.json): OpenAI-compatible model routing API
-- [Tangle Sandbox](https://sandbox.tangle.tools/.well-known/tangle-agent.json)
-- [Tangle Agents](https://agents.tangle.tools/.well-known/tangle-agent.json)
-- [Tangle Browser Agent](https://tangle.tools/.well-known/tangle-browser-agent.json)
+- [Tangle Sandbox](https://sandbox.tangle.tools/.well-known/tangle-agent.json): isolated Linux sandboxes for agents
+- [Tangle Agents](https://agents.tangle.tools/.well-known/tangle-agent.json): build and run domain agent workspaces
+- [Tangle Browser Agent](https://tangle.tools/.well-known/tangle-browser-agent.json): real browser runs from a goal

@@ -17,7 +17,8 @@ This product has no setup skill of its own — there is nothing to install and n
 - [Blueprints catalog](https://cloud.tangle.tools/blueprints): browse blueprints and embedded apps; a blueprint detail page is /blueprints/:id and its deploy flow is /blueprints/:id/deploy
 - [Publish and manage blueprints](https://cloud.tangle.tools/blueprints/manage): publisher metadata, versions, embedded app surfaces
 - [Operators](https://cloud.tangle.tools/operators): operator registry; manage capacity at /operators/manage
-- [Rewards](https://cloud.tangle.tools/rewards) and [Earnings](https://cloud.tangle.tools/earnings)
+- [Rewards](https://cloud.tangle.tools/rewards): view and claim pending rewards
+- [Earnings](https://cloud.tangle.tools/earnings): blueprint developer earnings from payouts
 - [Payments](https://cloud.tangle.tools/payments/pool): payment pool and credits
 
 ## Public network data
@@ -27,14 +28,24 @@ No key is required. These are the public chain endpoints the console itself is c
 - Tempo Moderato (hosts the live tnt-core deployment; native gas is a USD stablecoin): HTTP JSON-RPC https://rpc.moderato.tempo.xyz, EVM chain id 42431, explorer https://explore.tempo.xyz
 - Base Sepolia: HTTP JSON-RPC https://sepolia.base.org, EVM chain id 84532, explorer https://sepolia.basescan.org
 
+A read needs no key. This call returns the Tempo Moderato chain id, `{"jsonrpc":"2.0","id":1,"result":"0xa5bf"}` (0xa5bf is 42431):
+
+```text
+curl -s https://rpc.moderato.tempo.xyz -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+```
+
 ## Embedded blueprint apps
 
 Blueprint apps run as sandboxed iframes under `*.blueprint.tangle.tools` behind publisher, host, and metadata trust gates. Agents holding a Tangle key should prefer the agent-facing product behind an app — for example the Tangle Sandbox app (https://agent-sandbox.blueprint.tangle.tools) is served by https://sandbox.tangle.tools, which has its own agent manifest and setup skill.
 
-## Related agent surfaces
+## Other Tangle products
+
+- [Tangle hub llms.txt](https://tangle.tools/llms.txt): every Tangle product, with setup links, pricing and status
+- [Tangle dApp](https://app.tangle.tools/llms.txt): staking, restaking, liquid staking
+
+## Optional
 
 - [Tangle Router](https://router.tangle.tools/.well-known/tangle-agent.json): OpenAI-compatible model routing API
-- [Tangle Sandbox](https://sandbox.tangle.tools/.well-known/tangle-agent.json)
-- [Tangle Agents](https://agents.tangle.tools/.well-known/tangle-agent.json)
-- [Tangle dApp](https://app.tangle.tools/.well-known/tangle-agent.json): staking, restaking, liquid staking
-- [Tangle Browser Agent](https://tangle.tools/.well-known/tangle-browser-agent.json)
+- [Tangle Sandbox](https://sandbox.tangle.tools/.well-known/tangle-agent.json): isolated Linux sandboxes for agents
+- [Tangle Agents](https://agents.tangle.tools/.well-known/tangle-agent.json): build and run domain agent workspaces
+- [Tangle Browser Agent](https://tangle.tools/.well-known/tangle-browser-agent.json): real browser runs from a goal
