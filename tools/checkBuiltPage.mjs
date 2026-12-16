@@ -57,8 +57,7 @@ const serveDir = (dir) =>
         file = path.join(root, 'index.html');
       }
       res.writeHead(200, {
-        'content-type':
-          TYPES[path.extname(file)] ?? 'application/octet-stream',
+        'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream',
       });
       fs.createReadStream(file).pipe(res);
     });
