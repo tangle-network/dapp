@@ -77,11 +77,25 @@ export const assetSchema = z.object({
 
 export type AssetSchema = z.infer<typeof assetSchema>;
 
+const EXPOSURE_PERCENT_MESSAGE = 'Exposure must be a whole number from 1 to 100';
+
+const exposurePercentSchema = z
+  .number({ error: EXPOSURE_PERCENT_MESSAGE })
+  .int(EXPOSURE_PERCENT_MESSAGE)
+  .min(1, EXPOSURE_PERCENT_MESSAGE)
+  .max(100, EXPOSURE_PERCENT_MESSAGE);
+
 export const deployBlueprintSchema = z
   .object({
-    instanceName: z.string().min(1),
+    // Every user-reachable rule names its own message: Zod 4's defaults read like
+    // "Too small: expected string to have >=1 characters" and are shown verbatim.
+    instanceName: z
+      .string({ error: 'Enter an instance name' })
+      .min(1, 'Enter an instance name'),
     // Duration value in the selected unit
-    instanceDuration: z.number().min(0),
+    instanceDuration: z
+      .number({ error: 'Enter a duration, or 0 for a perpetual service' })
+      .min(0, 'Duration cannot be negative'),
     // Duration unit (defaults to seconds)
     durationUnit: z
       .enum(['seconds', 'minutes', 'hours', 'days'])
@@ -92,7 +106,7 @@ export const deployBlueprintSchema = z
       .default('shieldedCredits'),
     creditCommitment: z.string().optional(),
     operatorExposurePercents: z
-      .record(z.string(), z.number().int().min(1).max(100))
+      .record(z.string(), exposurePercentSchema)
       .default({})
       .transform((value) => {
         return Object.fromEntries(
@@ -157,8 +171,8 @@ export const deployBlueprintSchema = z
     securityCommitments: z
       .array(
         z.object({
-          minExposurePercent: z.number().min(1).max(100).default(1),
-          maxExposurePercent: z.number().min(1).max(100).default(100),
+          minExposurePercent: exposurePercentSchema.default(1),
+          maxExposurePercent: exposurePercentSchema.default(100),
         }),
       )
       .default([]),
