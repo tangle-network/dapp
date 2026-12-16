@@ -26,13 +26,26 @@ import type { ChainConfig } from '../chain-config.interface';
 import anvilLocal from './customChains/anvilLocal';
 import tempoModerato from './customChains/tempoModerato';
 
+// viem's default mainnet RPC (eth.merkle.io) answers a browser's CORS preflight without
+// Access-Control-Allow-Origin, so every mainnet read from app.tangle.tools failed in the
+// console (public-app-render alarm, 2026-12-16). publicnode allows browser origins.
+const MAINNET_RPC = 'https://ethereum-rpc.publicnode.com';
+
+const mainnetWithCorsRpc = {
+  ...mainnet,
+  rpcUrls: {
+    default: { http: [MAINNET_RPC] },
+    public: { http: [MAINNET_RPC] },
+  },
+};
+
 // Primary chains for development and production
 export const wagmiChains = [
   anvilLocal, // Local development (Anvil on port 8545)
   base, // Base mainnet
   baseSepolia, // Base testnet
   tempoModerato, // Tempo Moderato testnet (live tnt-core 0.19 deployment)
-  mainnet, // Ethereum mainnet (for native staking)
+  mainnetWithCorsRpc, // Ethereum mainnet (for native staking)
   {
     ...holesky,
     // Override RPC URLs to prevent CORS issues
@@ -49,7 +62,7 @@ export const wagmiChains = [
 
 export const chainsConfig = {
   [PresetTypedChainId.EthereumMainNet]: {
-    ...mainnet,
+    ...mainnetWithCorsRpc,
     chainType: ChainType.EVM,
     group: 'ethereum',
     tag: 'live',
