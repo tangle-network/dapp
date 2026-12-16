@@ -77,7 +77,8 @@ export const assetSchema = z.object({
 
 export type AssetSchema = z.infer<typeof assetSchema>;
 
-const EXPOSURE_PERCENT_MESSAGE = 'Exposure must be a whole number from 1 to 100';
+const EXPOSURE_PERCENT_MESSAGE =
+  'Exposure must be a whole number from 1 to 100';
 
 const exposurePercentSchema = z
   .number({ error: EXPOSURE_PERCENT_MESSAGE })
@@ -87,8 +88,8 @@ const exposurePercentSchema = z
 
 export const deployBlueprintSchema = z
   .object({
-    // Every user-reachable rule names its own message: Zod 4's defaults read like
-    // "Too small: expected string to have >=1 characters" and are shown verbatim.
+    // Every rule a user can hit names its own message: the form shows Zod 4's
+    // defaults verbatim ("Too small: expected string to have >=1 characters").
     instanceName: z
       .string({ error: 'Enter an instance name' })
       .min(1, 'Enter an instance name'),
