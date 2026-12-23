@@ -4,7 +4,8 @@
 // for 34 days on "Cannot access 'Zb' before initialization") still reports.
 //
 // Sends only the error class, message, stack, the page's path (no query, no
-// fragment), the app and the build's commit. The server owns the origin, the
+// fragment), the app and the build's commit; a script that failed to load is
+// named by its origin and path. The server owns the origin, the
 // user agent, scrubbing and de-duplication. Every failure in here is swallowed:
 // a reporter must never become the next error.
 (function (w, app, release, endpoint) {
@@ -65,7 +66,10 @@
             // A script that failed to load: the page never gets its code.
             var src = '';
             try {
-              src = new w.URL(target.src, w.location.href).pathname;
+              // Origin and path, never the query or fragment: the sink tells
+              // our own script from a third party's by the origin.
+              var url = new w.URL(target.src, w.location.href);
+              src = url.origin + url.pathname;
             } catch (ignored) {}
             report('error', 'ScriptLoadError', 'Failed to load script ' + src, '');
             return;
